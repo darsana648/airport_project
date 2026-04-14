@@ -4,7 +4,6 @@ from .forms import RouteForm, AirportForm, SearchForm, ShortestForm
 import heapq
 
 
-# ---------------- PATH FROM ROOT ---------------- #
 def find_path(current, target, path=None, distance=0):
     if path is None:
         path = []
@@ -40,7 +39,6 @@ def search_view(request):
     return render(request, 'search.html', {'form': form, 'result': result})
 
 
-# ---------------- LONGEST PATH ---------------- #
 def find_longest(node):
     max_dist = 0
 
@@ -58,7 +56,6 @@ def longest_view(request):
     return render(request, 'longest.html', {'distance': distance})
 
 
-# ---------------- SHORTEST PATH ---------------- #
 def dijkstra(start):
     distances = {start: 0}
     prev = {}
@@ -105,7 +102,6 @@ def shortest_view(request):
     return render(request, 'shortest.html', {'form': form, 'result': result})
 
 
-# ---------------- ADD AIRPORT + ROUTE + TABLE ---------------- #
 def add_route(request):
     airport_form = AirportForm()
     route_form = RouteForm()
@@ -126,7 +122,6 @@ def add_route(request):
                 route_form.save()
                 return redirect('add_route')
 
-    # GET ALL ROUTES (FOR TABLE)
     routes = Route.objects.all()
 
     return render(request, 'add_route.html', {

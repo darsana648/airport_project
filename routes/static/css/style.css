@@ -3,7 +3,7 @@ body {
     margin: 0;
     background: #f5f6fa;
 }
-/* NAVBAR */
+
 .navbar {
     background: linear-gradient(90deg, #2f3640, #353b48);
     padding: 15px 30px;
@@ -13,7 +13,6 @@ body {
     box-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 
-/* LINKS */
 .navbar a {
     color: #f5f6fa;
     text-decoration: none;
@@ -23,21 +22,18 @@ body {
     transition: 0.3s ease;
 }
 
-/* HOVER EFFECT */
 .navbar a:hover {
     background: #00a8ff;
     color: white;
 }
 
-/* ACTIVE LINK */
 .navbar a.active {
     background: #00a8ff;
     color: white;
     box-shadow: 0 0 8px rgba(0,168,255,0.6);
 }
-/* MAIN CONTAINER */
 .container {
-    max-width: 1100px; /* increased for 2-column */
+    max-width: 1100px; 
     margin: 30px auto;
     background: white;
     padding: 20px;
@@ -45,14 +41,12 @@ body {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-/* FLEX LAYOUT */
 .main-container {
     display: flex;
     gap: 30px;
     align-items: flex-start;
 }
 
-/* LEFT SIDE (FORMS) */
 .left-section {
     width: 35%;
     background: #f9fbff;
@@ -60,18 +54,15 @@ body {
     border-radius: 8px;
 }
 
-/* RIGHT SIDE (TABLE) */
 .right-section {
     width: 65%;
 }
 
-/* HEADINGS */
 h2 {
     margin-top: 0;
     color: #2f3640;
 }
 
-/* FORM */
 form {
     margin-bottom: 20px;
 }
@@ -85,7 +76,6 @@ select {
     border-radius: 5px;
 }
 
-/* BUTTON */
 button {
     background: #00a8ff;
     color: white;
@@ -99,7 +89,6 @@ button:hover {
     background: #0097e6;
 }
 
-/* TABLE */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -124,17 +113,14 @@ td {
     text-align: center;
 }
 
-/* ROW HOVER */
 tr:hover {
     background: #f1f1f1;
 }
 
-/* DIVIDER */
 hr {
     margin: 30px 0;
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
     .main-container {
         flex-direction: column;
