@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airport Routes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ✅ CORRECT -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="{% if request.path == '/' %}active{% endif %}">Search</a>
+    <a href="/longest/" class="{% if request.path == '/longest/' %}active{% endif %}">Longest</a>
+    <a href="/shortest/" class="{% if request.path == '/shortest/' %}active{% endif %}">Shortest</a>
+    <a href="/add/" class="{% if request.path == '/add/' %}active{% endif %}">Add Data</a>
+</nav>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

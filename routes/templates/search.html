@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2> Search Path from Root</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Search</button>
+</form>
+
+{% if result %}
+<p><b>Path:</b> {{ result.0 }}</p>
+<p><b>Distance:</b> {{ result.1 }} km</p>
+{% endif %}
+
+{% endblock %}

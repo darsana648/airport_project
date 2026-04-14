@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="main-container">
+
+    <!-- LEFT SIDE -->
+    <div class="left-section">
+
+        <h2> Add Airport</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ airport_form.as_p }}
+            <button type="submit" name="add_airport">Add Airport</button>
+        </form>
+
+        <hr>
+
+        <h2> Add Route</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ route_form.as_p }}
+            <button type="submit" name="add_route">Add Route</button>
+        </form>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-section">
+
+        <h2> All Routes</h2>
+
+        <table>
+            <tr>
+                <th>From</th>
+                <th>To</th>
+                <th>Distance (km)</th>
+            </tr>
+
+            {% for route in routes %}
+            <tr>
+                <td>{{ route.from_airport }}</td>
+                <td>{{ route.to_airport }}</td>
+                <td>{{ route.distance }} km</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No routes added</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
